@@ -1,0 +1,17 @@
+{
+  "name": "context-tree",
+  "version": "1.0.0",
+  "description": "Visualize repository files and directories by their LLM token consumption",
+  "type": "module",
+  "bin": { "context-tree": "dist/cli/index.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=22.14" },
+  "repository": "github:jordanantonio/context-tree",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && npm run build:web",
+    "build:web": "vite build",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  }
+}
