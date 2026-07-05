@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "NodeNext", "strict": true,
+    "jsx": "react-jsx", "skipLibCheck": true, "noEmit": true,
+    "noUnusedLocals": true, "noUnusedParameters": true
+  },
+  "include": ["src", "web", "tests", "vite.config.ts"]
+}
