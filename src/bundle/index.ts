@@ -17,7 +17,7 @@ function markdownFile(file: FileNode) {
     path +
     "\n\n" +
     fence +
-    file.language.toLowerCase() +
+    (file.language === "Other" ? "text" : file.language.toLowerCase()) +
     "\n" +
     text +
     (text.endsWith("\n") ? "" : "\n") +
