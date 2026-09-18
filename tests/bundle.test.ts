@@ -29,3 +29,11 @@ it("escapes XML and selects fences longer than the contents", () => {
   expect(bundle(items, "xml")).toContain('path="a&amp;b">&lt;/file&gt;');
   expect(bundle(items, "markdown")).toContain("````text");
 });
+
+it("shares one XML envelope across multiple files at the exact cap", () => {
+  const items = files(
+    scan(fixture({ a: "a", b: "b" }), { count, content: true }),
+  );
+  const target = bundle(items, "xml");
+  expect(pack(items, "xml", count, target.length)).toBe(target);
+});
