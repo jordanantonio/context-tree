@@ -18,7 +18,8 @@
     "build": "tsc -p tsconfig.build.json && npm run build:web",
     "build:web": "vite build",
     "test": "vitest run",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@anthropic-ai/tokenizer": "^0.0.4",
