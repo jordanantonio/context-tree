@@ -19,7 +19,8 @@
     "build:web": "vite build",
     "test": "vitest run",
     "prepack": "npm run build",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:web": "node scripts/web-smoke.mjs"
   },
   "dependencies": {
     "@anthropic-ai/tokenizer": "^0.0.4",
@@ -40,6 +41,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "jsdom": "^26.1.0",
+    "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
