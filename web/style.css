@@ -188,3 +188,14 @@ tbody tr:hover {
     transition: none;
   }
 }
+.mini {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid #18263555;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.tile:has(.mini) > span:first-child {
+  margin-right: 70px;
+}

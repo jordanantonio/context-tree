@@ -24,6 +24,40 @@ export function Treemap(props: Navigation & SelectionProps) {
       const { color, label } = shade(node, density);
       legend.set(label, color);
       const folder = node.type === "directory";
+      const preview =
+        folder && w > 175 && h > 145 && node.children.length > 1
+          ? squarify(node.children, w - 18, h - 65).map((child) => {
+              const { label, color } = shade(child.node, density);
+              legend.set(label, color);
+              return (
+                <span
+                  key={child.node.path}
+                  className="mini"
+                  title={
+                    child.node.path +
+                    " · " +
+                    number(child.node.tokens) +
+                    " tokens · Open " +
+                    node.name
+                  }
+                  style={{
+                    left: child.x + 7,
+                    top: child.y + 54,
+                    width: child.w,
+                    height: child.h,
+                    backgroundColor: color,
+                  }}
+                >
+                  {child.w > 52 && child.h > 25 && (
+                    <span className="block truncate px-1.5 py-1">
+                      {child.node.name}
+                      {child.node.type === "directory" ? "/" : ""}
+                    </span>
+                  )}
+                </span>
+              );
+            })
+          : null;
       const enabled = files(node).some((f) => selected.has(f.path));
       const hint =
         node.path +
@@ -45,7 +79,9 @@ export function Treemap(props: Navigation & SelectionProps) {
             top: y,
             width: w,
             height: h,
-            backgroundColor: color,
+            backgroundColor: preview
+              ? "color-mix(in srgb," + color + " 72%, white)"
+              : color,
             opacity: enabled ? 1 : 0.32,
           }}
         >
@@ -61,10 +97,17 @@ export function Treemap(props: Navigation & SelectionProps) {
             </span>
           )}
           {w > 112 && h > 88 && (
-            <span className="absolute bottom-3 right-4 text-xl font-medium tracking-tight">
+            <span
+              className="absolute right-3 text-lg font-medium tracking-tight"
+              style={{
+                top: preview ? 10 : undefined,
+                bottom: preview ? undefined : 8,
+              }}
+            >
               {((100 * node.tokens) / current.tokens).toFixed(1)}%
             </span>
           )}
+          {preview}
         </button>
       );
     },
