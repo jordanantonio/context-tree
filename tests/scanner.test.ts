@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { expect, it } from "vitest";
 import { fixture, count } from "./fixtures.js";
 import { scan } from "../src/scanner/index.js";
@@ -34,4 +35,11 @@ it("prunes excluded directories and thresholds before aggregation", () => {
       exclude: ["test"],
     }),
   ).toMatchObject({ tokens: 2, fileCount: 1 });
+});
+
+it("omits previous exports even when names contain glob metacharacters", () => {
+  const root = fixture({ "[report].html": "previous source", "a.ts": "x" });
+  expect(scan(root, { count, out: join(root, "[report].html") })).toMatchObject(
+    { tokens: 1, fileCount: 1 },
+  );
 });
