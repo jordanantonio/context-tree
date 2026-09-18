@@ -24,7 +24,7 @@ try {
   await page.getByRole("button", { name: /^src · .*Open folder/ }).click();
   await page.getByRole("button", { name: "Clear folder" }).click();
   assert.equal(await page.getByLabel("Include src/tree.ts").isChecked(), false);
-  await page.getByLabel("Search paths").fill("tree.ts");
+  await page.getByLabel("Search paths").fill("src/tree.ts");
   assert.equal(await page.locator("tbody tr").count(), 1);
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: /Download/ }).click();
