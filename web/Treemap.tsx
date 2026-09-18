@@ -82,7 +82,7 @@ export function Treemap(props: Navigation & SelectionProps) {
           <option value="density">Tokens / byte</option>
         </select>
       </div>
-      <div ref={ref} className="relative graph grow">
+      <div ref={ref} className="relative graph grow overflow-hidden">
         {current.tokens === 0 ? (
           <p className="muted">No tokens in this folder</p>
         ) : (
