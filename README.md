@@ -4,6 +4,8 @@
 
 Find the files that consume your LLM context window, compare two revisions and build a prompt from the files you want. Scans and tokenization run locally. No API key is required.
 
+![Interactive token treemap, folder selection, and context gauge](docs/explorer.png)
+
 ## Quick start
 
 Use Node.js 22.14 or newer, npm and Git. Build from this checkout and link the executable for use in other repositories.
